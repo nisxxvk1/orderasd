@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Замовити розробку ігрового модуля — ArenaForge</title>
+  <style>
+    :root {
+      --bg-deep: #0b0f17;
+      --bg-panel: #131b2b;
+      --bg-card: #1a253b;
+      --ink-main: #eef4ff;
+      --ink-sub: #9fb1cf;
+      --neon: #38bdf8;
+      --neon-alt: #a855f7;
+      --ok: #34d399;
+      --border: #283652;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: var(--ink-main);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14), transparent 35%),
+        var(--bg-deep);
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.25rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: rgba(19, 27, 43, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--neon);
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .nav-links a {
+      color: var(--ink-main);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--neon);
+    }
+
+    .hero {
+      margin-top: 1.25rem;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(135deg, #131b2b 0%, #1c1836 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--neon);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
+      line-height: 1.15;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-size: 1.45rem;
+      color: var(--ink-main);
+    }
+
+    h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .sub {
+      color: var(--ink-sub);
+      max-width: 65ch;
+      margin: 0 0 1.25rem;
+    }
+
+    .cta-btn,
+    button[type="submit"],
+    .pick-btn {
+      display: inline-block;
+      border: 0;
+      border-radius: 10px;
+      padding: 0.7rem 1.15rem;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .cta-btn,
+    button[type="submit"] {
+      background: linear-gradient(90deg, var(--neon), var(--neon-alt));
+      color: #07101d;
+    }
+
+    .pick-btn {
+      margin-top: 0.75rem;
+      background: #243452;
+      color: var(--ink-main);
+      border: 1px solid #3b527d;
+    }
+
+    .pick-btn.active {
+      background: var(--neon);
+      color: #07101d;
+      border-color: var(--neon);
+    }
+
+    .cta-btn:hover,
+    button[type="submit"]:hover,
+    .pick-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .panel {
+      margin-top: 1.25rem;
+      padding: 1.5rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      padding: 1.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .price-tag {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--neon);
+      margin: 0.25rem 0 0.65rem;
+    }
+
+    .card p,
+    .card li {
+      color: var(--ink-sub);
+    }
+
+    .card ul {
+      padding-left: 1.1rem;
+      margin: 0.5rem 0 0;
+    }
+
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.7rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    details p {
+      color: var(--ink-sub);
+      margin: 0.6rem 0 0;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #384c73;
+      background: #0d1320;
+      color: var(--ink-main);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .status-box {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-box:empty {
+      display: none;
+    }
+
+    .note {
+      color: var(--ink-sub);
+      font-size: 0.9rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem 2.5rem;
+      color: var(--ink-sub);
+    }
+
+    footer a {
+      color: var(--neon);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="index.html">ARENAFORGE // LAB</a>
+      <nav class="nav-links" aria-label="Навігація сторінки замовлення">
+        <a href="index.html">← Головна</a>
+        <a href="#features">Переваги</a>
+        <a href="#packages">Пакети</a>
+        <a href="#faq">FAQ</a>
+        <a href="#order-form">Замовити</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">КАСТОМНА ЗБІРКА ПІД ЗАМОВЛЕННЯ</span>
+      <h1>Карта, двері захисту та базові механіки для мультиплеєрної гри</h1>
+      <p class="sub">
+        Для інді-команд і творців карт, яким потрібен зібраний ігровий простір із точками спавну,
+        інтерактивними бар’єрами та чистою структурою об’єктів без хаосу в сценах.
+      </p>
+      <a class="cta-btn" href="#order-form">Перейти до заявки</a>
+    </section>
+
+    <main>
+      <section class="panel" id="features">
+        <h2>Чому замовляють цю збірку</h2>
+        <div class="cards">
+          <div class="card">
+            <h3>Готовий ігровий цикл</h3>
+            <p>Острів-база, перехід на центральну зону зі спавнами та логіка захисних дверей уже зведені в робочий прототип.</p>
+          </div>
+          <div class="card">
+            <h3>Чиста ієрархія об’єктів</h3>
+            <p>Папки, теги та назви елементів упорядковані так, щоб ви могли легко розширювати рівень далі самостійно.</p>
+          </div>
+          <div class="card">
+            <h3>Фіксовані строки й правки</h3>
+            <p>Строк здачі від 2 до 4 днів після узгодження ТЗ і чітка кількість ітерацій правок у кожному пакеті.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="packages">
+        <h2>Оберіть пакет</h2>
+        <div class="cards">
+          <article class="card">
+            <h3>Пакет «Scout»</h3>
+            <div class="price-tag">1 800 грн</div>
+            <p class="sub" style="margin-bottom:0.5rem;">Строк: до 2 днів · 1 коло правок</p>
+            <ul>
+              <li>Базова карта з 1 базою та містком</li>
+              <li>До 5 точок спавну в центральній зоні</li>
+              <li>1 тип інтерактивних захисних дверей</li>
+            </ul>
+            <button class="pick-btn" type="button" data-package="Scout">Вибрати Scout</button>
+          </article>
+
+          <article class="card">
+            <h3>Пакет «Raid»</h3>
+            <div class="price-tag">3 200 грн</div>
+            <p class="sub" style="margin-bottom:0.5rem;">Строк: до 4 днів · 2 кола правок</p>
+            <ul>
+              <li>Розширена карта + до 7 точок спавну</li>
+              <li>Двері з таймером/зламом + лічильник підбору</li>
+              <li>Тест продуктивності та звіт по сценах</li>
+            </ul>
+            <button class="pick-btn" type="button" data-package="Raid">Вибрати Raid</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Доказ готовності та приклад</h2>
+        <p class="note">
+          Демонстраційний кейс для навчального портфоліо: зібрано тестовий рівень з переходом між зонами,
+          перевірено навігацію з клавіатури та відображення сторінки на ширинах 390 px, 768 px і 1440 px.
+        </p>
+      </section>
+
+      <section class="panel" id="faq">
+        <h2>Часті запитання</h2>
+        <details>
+          <summary>Що потрібно надіслати перед стартом роботи?</summary>
+          <p>Короткий опис стилю гри, схему або ідею маршруту та перелік обов’язкових механік.</p>
+        </details>
+        <details>
+          <summary>Чи можна додати нові зони або геймпаси пізніше?</summary>
+          <p>Так, розширення карти чи додаткові скриптові модулі оформлюються окремим етапом після здачі базової збірки.</p>
+        </details>
+        <details>
+          <summary>Як відбувається перевірка готового результату?</summary>
+          <p>Ви тестуєте зібраний сценарій, фіксуєте зауваження в межах пакету правок, після чого вносяться фінальні зміни.</p>
+        </details>
+      </section>
+
+      <section class="panel" id="order-form">
+        <h2>Форма замовлення</h2>
+        <p class="note">Навчальний режим: форма перевіряє поля в браузері та не відправляє дані на зовнішній сервер.</p>
+
+        <form id="customOrderForm" novalidate>
+          <div class="field">
+            <label for="packageChoice">Обраний пакет</label>
+            <select id="packageChoice" name="packageChoice" required>
+              <option value="">-- Оберіть пакет --</option>
+              <option value="Scout">Scout (1 800 грн)</option>
+              <option value="Raid">Raid (3 200 грн)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="playerName">Ваш нік або ім’я</label>
+            <input id="playerName" name="playerName" type="text" placeholder="Наприклад, Denis" required>
+          </div>
+
+          <div class="field">
+            <label for="contactEmail">Електронна пошта для зворотного зв’язку</label>
+            <input id="contactEmail" name="contactEmail" type="email" placeholder="student@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="briefText">Деталі задачі або бажаний дедлайн</label>
+            <textarea id="briefText" name="briefText" placeholder="Опишіть ідею рівня, кількість спавнів або побажання..."></textarea>
+          </div>
+
+          <button type="submit">Перевірити заявку</button>
+          <div id="orderOutput" class="status-box" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <a href="index.html">Повернутися на головну сторінку проєкту</a>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const form = document.getElementById('customOrderForm');
+      const selectEl = document.getElementById('packageChoice');
+      const nameEl = document.getElementById('playerName');
+      const emailEl = document.getElementById('contactEmail');
+      const outputEl = document.getElementById('orderOutput');
+      const pickButtons = Array.from(document.querySelectorAll('.pick-btn'));
+
+      const syncSelectedButton = (pkgName) => {
+        pickButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.package === pkgName);
+        });
+      };
+
+      pickButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const chosen = btn.dataset.package;
+          selectEl.value = chosen;
+          syncSelectedButton(chosen);
+          outputEl.textContent = '';
+          selectEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          selectEl.focus();
+        });
+      });
+
+      selectEl.addEventListener('change', () => {
+        syncSelectedButton(selectEl.value);
+        outputEl.textContent = '';
+      });
+
+      [nameEl, emailEl].forEach((input) => {
+        input.addEventListener('input', () => {
+          outputEl.textContent = '';
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        if (!selectEl.value) {
+          outputEl.textContent = 'Помилка: оберіть пакет «Scout» або «Raid» перед перевіркою.';
+          selectEl.focus();
+          return;
+        }
+
+        if (!nameEl.value.trim()) {
+          outputEl.textContent = 'Помилка: вкажіть ім’я або нік.';
+          nameEl.focus();
+          return;
+        }
+
+        const emailVal = emailEl.value.trim();
+        const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        if (!emailVal || !looksLikeEmail) {
+          outputEl.textContent = 'Помилка: введіть коректну електронну адресу (наприклад, test@example.com).';
+          emailEl.focus();
+          return;
+        }
+
+        outputEl.textContent =
+          `Готово до демонстрації: пакет «${selectEl.value}» обрано для ${nameEl.value.trim()} (${emailVal}). Дані не надсилалися (навчальний режим).`;
+      });
+    })();
+  </script>
+</body>
+</html>
